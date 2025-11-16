@@ -1,0 +1,20 @@
+JUSTIFICATIVAS DOS PADRÕES DE PROJETO
+
+QUESTÃO 1: Sistema de Análise de Risco
+Padrão Utilizado: Strategy
+Justificativa: O padrão Strategy foi escolhido porque permite encapsular uma família de algoritmos (Value at Risk, Expected Shortfall, etc.) e torná-los intercambiáveis. Isso atende perfeitamente ao requisito de que os algoritmos de risco possam ser trocados dinamicamente em tempo de execução. O cliente (RiskProcessor) interage com uma interface comum (RiskAnalysisStrategy), o que o desacopla das implementações concretas dos algoritmos, facilitando a adição de novas estratégias de cálculo no futuro sem alterar o código do cliente, em conformidade com o Princípio Aberto/Fechado do SOLID.
+
+
+QUESTÃO 2: Integração com Sistema Legado
+Padrão Utilizado: Adapter
+Justificativa: O padrão Adapter é a solução ideal para resolver a incompatibilidade entre a interface moderna do nosso sistema (ProcessadorTransacoes) e a interface do sistema bancário legado. O adaptador (AdaptadorSistemaBancario) atua como um tradutor bidirecional: ele converte as chamadas simples e tipadas do cliente para o formato complexo de HashMap esperado pelo legado e, em seguida, converte a resposta do legado de volta para um objeto de resposta moderno. Isso isola o cliente da complexidade do sistema legado, permitindo que sistemas com interfaces incompatíveis colaborem.
+
+
+QUESTÃO 3: Controle de Usina Nuclear
+Padrão Utilizado: State
+Justificativa: O padrão State foi selecionado para gerenciar as transições complexas e baseadas em regras entre os estados operacionais da usina (Desligada, Operação Normal, Alertas, etc.). Em vez de uma classe monolítica com múltiplos condicionais (if/else, switch), o padrão encapsula o comportamento e a lógica de transição de cada estado em sua própria classe. Isso torna o sistema mais limpo, mais fácil de entender e de manter. Adicionar novos estados ou alterar as regras de transição torna-se uma tarefa de modificar ou adicionar uma classe de estado específica, o que adere aos princípios de Responsabilidade Única e Aberto/Fechado.
+
+
+QUESTÃO 4: Validação de Documentos Fiscais
+Padrão Utilizado: Chain of Responsibility (com Command para rollback)
+Justificativa: O padrão Chain of Responsibility foi utilizado para criar uma cadeia de objetos validadores. Cada validador é um elo na cadeia e tem uma responsabilidade específica. Isso permite que o documento passe sequencialmente por cada etapa de validação de forma desacoplada. O padrão facilita a adição ou remoção de validadores e a implementação de lógicas de fluxo, como o "circuit breaker" e a execução condicional. Para o requisito de rollback, o padrão Command foi usado em conjunto. Ele encapsula a operação de "desfazer" (como a remoção de um registro do banco de dados) em um objeto, permitindo que a transação seja revertida de forma limpa caso um elo subsequente da cadeia falhe.
